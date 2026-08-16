@@ -1,0 +1,38 @@
+[
+  {
+    "id": "grating_fine",
+    "name": "Fine grating",
+    "kind": "grating",
+    "description": "Line/space grating with line-edge roughness"
+  },
+  {
+    "id": "contact_array",
+    "name": "Contact array",
+    "kind": "contacts",
+    "description": "Contact-hole array with missing-contact defects"
+  },
+  {
+    "id": "cell_matrix",
+    "name": "Cell matrix",
+    "kind": "cells",
+    "description": "SRAM-like repeating cell tiling"
+  },
+  {
+    "id": "routing_layer",
+    "name": "Routing layer",
+    "kind": "routing",
+    "description": "Manhattan interconnect with pads and vias"
+  },
+  {
+    "id": "defect_review",
+    "name": "Defect review",
+    "kind": "contacts",
+    "description": "Array with printed particle and bridge defects"
+  },
+  {
+    "id": "mixed_logic",
+    "name": "Mixed logic",
+    "kind": "cells",
+    "description": "Dense mixed-geometry logic region"
+  }
+]
