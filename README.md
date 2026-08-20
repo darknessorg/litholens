@@ -76,6 +76,33 @@ corrupted by the Degradation Lab recipe) → press **R**. Drag the split divider
 gain on the right. *Restore → Engine* also switches to classical baselines (non-local
 means, bilateral) for an honest side-by-side.
 
+## Batch restoration entry point (`run.py`)
+
+`run.py` is the submission entry script: it restores every `.npy` frame in a
+directory, offline, with the bundled weights.
+
+```bash
+pip install -r requirements.txt
+python run.py <input_dir> <output_dir>     # defaults: ./input ./output
+```
+
+What it guarantees:
+
+- Reads **all `.npy` files** from the input directory. Accepts `(H, W)`,
+  `(H, W, 1)` or `(H, W, 3)` arrays, integer or float dtypes (auto-normalized).
+- **Creates the output directory** if it does not already exist.
+- Writes **one restored `.npy` per input, with the same filename**.
+- Outputs are **float32 grayscale arrays of shape `(H, W)`**, values within
+  **`[0, 1]`**, containing **no NaN or Inf**.
+- Output resolution matches the input by default; `--scale 2` or `--scale 4`
+  bicubic-upscales undersampled frames to the target resolution before
+  restoration. `--ensemble` adds the 4-flip self-ensemble for a small
+  quality gain.
+- **Fully offline**: model weights ship in the repo
+  (`weights/lithonet_v1.pth`), so no internet access, API keys, extra model
+  downloads, user interaction or manual configuration are needed. The device
+  is picked automatically: **NVIDIA GPU (CUDA) when available**, else CPU.
+
 ## How it works
 
 ### 1. A synthetic data engine instead of a dataset
@@ -185,6 +212,7 @@ of raw/EMA weights by validation PSNR on a fixed mixed-severity set.
 
 ```
 litholens/
+├── run.py                  batch .npy restoration entry point (submission format)
 ├── app/
 │   ├── main.py             FastAPI server + REST API
 │   ├── inference.py        tiled / ensembled inference engine
